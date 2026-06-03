@@ -59,4 +59,13 @@ final class FoodItem {
         get { QuantityUnit(rawValue: defaultQuantityUnitRaw) ?? .grams }
         set { defaultQuantityUnitRaw = newValue.rawValue }
     }
+
+    var needsMacroData: Bool {
+        caloriesPer100 == 0 &&
+            proteinPer100 == 0 &&
+            carbsPer100 == 0 &&
+            fatPer100 == 0 &&
+            fiberPer100 == 0 &&
+            sodiumPer100 == 0
+    }
 }

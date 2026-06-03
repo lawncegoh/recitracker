@@ -8,12 +8,12 @@ struct RootView: View {
         TabView {
             RecipeListView()
                 .tabItem {
-                    Label("Recipes", systemImage: "book.closed")
+                    Label("Recipes 🍽️", systemImage: "book.closed")
                 }
 
             FoodMacrosView()
                 .tabItem {
-                    Label("Foods", systemImage: "tablecells")
+                    Label("Foods 🥦", systemImage: "tablecells")
                 }
         }
         .onAppear {

@@ -24,18 +24,23 @@ struct RecipeListView: View {
                     NavigationLink {
                         RecipeDetailView(recipe: recipe)
                     } label: {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(recipe.title)
-                                .font(.headline)
+                        HStack(alignment: .top, spacing: 10) {
+                            Text("🍽️")
+                                .font(.title3)
 
-                            HStack(spacing: 8) {
-                                Label("\(recipe.baseServings)", systemImage: "person.2")
-                                if !recipe.tags.isEmpty {
-                                    Text(recipe.tags)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(recipe.title)
+                                    .font(.headline)
+
+                                HStack(spacing: 8) {
+                                    Label("\(recipe.baseServings)", systemImage: "person.2")
+                                    if !recipe.tags.isEmpty {
+                                        Text(recipe.tags)
+                                    }
                                 }
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
                             }
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
                         }
                         .padding(.vertical, 4)
                     }
@@ -47,7 +52,7 @@ struct RecipeListView: View {
             .overlay {
                 if recipes.isEmpty {
                     ContentUnavailableView(
-                        "No recipes",
+                        "No recipes yet 🍳",
                         systemImage: "book.closed",
                         description: Text("Add recipes with exact grams and ml.")
                     )

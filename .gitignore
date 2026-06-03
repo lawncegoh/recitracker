@@ -2,6 +2,8 @@
 DerivedData/
 build/
 *.xcuserdata/
+xcuserdata/
+*.xcodeproj/project.xcworkspace/
 *.xcuserstate
 *.moved-aside
 *.hmap

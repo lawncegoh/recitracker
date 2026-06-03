@@ -10,30 +10,24 @@ struct FoodItemEditorView: View {
     @State private var name: String
     @State private var category: String
     @State private var macroUnit: MacroBasisUnit
-    @State private var defaultQuantityUnit: QuantityUnit
     @State private var caloriesPer100: Double
     @State private var proteinPer100: Double
     @State private var carbsPer100: Double
     @State private var fatPer100: Double
     @State private var fiberPer100: Double
     @State private var sodiumPer100: Double
-    @State private var densityText: String
-    @State private var gramsPerCountText: String
 
     init(food: FoodItem? = nil) {
         self.food = food
         _name = State(initialValue: food?.name ?? "")
         _category = State(initialValue: food?.category ?? "")
         _macroUnit = State(initialValue: food?.macroUnit ?? .grams)
-        _defaultQuantityUnit = State(initialValue: food?.defaultQuantityUnit ?? .grams)
         _caloriesPer100 = State(initialValue: food?.caloriesPer100 ?? 0)
         _proteinPer100 = State(initialValue: food?.proteinPer100 ?? 0)
         _carbsPer100 = State(initialValue: food?.carbsPer100 ?? 0)
         _fatPer100 = State(initialValue: food?.fatPer100 ?? 0)
         _fiberPer100 = State(initialValue: food?.fiberPer100 ?? 0)
         _sodiumPer100 = State(initialValue: food?.sodiumPer100 ?? 0)
-        _densityText = State(initialValue: food?.densityGramPerMilliliter.map { String($0) } ?? "")
-        _gramsPerCountText = State(initialValue: food?.gramsPerCount.map { String($0) } ?? "")
     }
 
     private var canSave: Bool {
@@ -52,13 +46,6 @@ struct FoodItemEditorView: View {
                     }
                 }
                 .pickerStyle(.segmented)
-
-                Picker("Default recipe unit", selection: $defaultQuantityUnit) {
-                    ForEach(QuantityUnit.allCases) { unit in
-                        Text(unit.label).tag(unit)
-                    }
-                }
-                .pickerStyle(.segmented)
             }
 
             Section("Macros per 100") {
@@ -68,13 +55,6 @@ struct FoodItemEditorView: View {
                 numberField("Fat", value: $fatPer100, suffix: "g")
                 numberField("Fiber", value: $fiberPer100, suffix: "g")
                 numberField("Sodium", value: $sodiumPer100, suffix: "mg")
-            }
-
-            Section("Conversions") {
-                TextField("Density g/ml", text: $densityText)
-                    .keyboardType(.decimalPad)
-                TextField("Grams per count", text: $gramsPerCountText)
-                    .keyboardType(.decimalPad)
             }
         }
         .navigationTitle(food == nil ? "New Food" : "Edit Food")
@@ -110,8 +90,7 @@ struct FoodItemEditorView: View {
     private func saveFood() {
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedCategory = category.trimmingCharacters(in: .whitespacesAndNewlines)
-        let density = Double(densityText.trimmingCharacters(in: .whitespacesAndNewlines))
-        let gramsPerCount = Double(gramsPerCountText.trimmingCharacters(in: .whitespacesAndNewlines))
+        let defaultQuantityUnit: QuantityUnit = macroUnit == .milliliters ? .milliliters : .grams
 
         if let food {
             food.name = trimmedName
@@ -124,8 +103,6 @@ struct FoodItemEditorView: View {
             food.fatPer100 = fatPer100
             food.fiberPer100 = fiberPer100
             food.sodiumPer100 = sodiumPer100
-            food.densityGramPerMilliliter = density
-            food.gramsPerCount = gramsPerCount
             food.updatedAt = .now
         } else {
             let food = FoodItem(
@@ -138,9 +115,7 @@ struct FoodItemEditorView: View {
                 carbsPer100: carbsPer100,
                 fatPer100: fatPer100,
                 fiberPer100: fiberPer100,
-                sodiumPer100: sodiumPer100,
-                densityGramPerMilliliter: density,
-                gramsPerCount: gramsPerCount
+                sodiumPer100: sodiumPer100
             )
             modelContext.insert(food)
         }

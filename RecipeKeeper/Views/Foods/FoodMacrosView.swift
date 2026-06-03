@@ -20,30 +20,14 @@ struct FoodMacrosView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    ForEach(filteredFoods) { food in
-                        NavigationLink {
-                            FoodItemEditorView(food: food)
-                        } label: {
-                            MacroFoodRow(food: food)
-                        }
+                ForEach(filteredFoods) { food in
+                    NavigationLink {
+                        FoodItemEditorView(food: food)
+                    } label: {
+                        MacroFoodRow(food: food)
                     }
-                    .onDelete(perform: deleteFoods)
-                } header: {
-                    HStack {
-                        Text("Food")
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        Text("Cal")
-                            .frame(width: 48, alignment: .trailing)
-                        Text("P")
-                            .frame(width: 42, alignment: .trailing)
-                        Text("C")
-                            .frame(width: 42, alignment: .trailing)
-                        Text("F")
-                            .frame(width: 42, alignment: .trailing)
-                    }
-                    .font(.caption.monospacedDigit())
                 }
+                .onDelete(perform: deleteFoods)
             }
             .navigationTitle("Food Macros")
             .searchable(text: $searchText, prompt: "Search foods")
@@ -74,25 +58,38 @@ private struct MacroFoodRow: View {
     let food: FoodItem
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(food.name)
-                    .font(.body)
-                Text("\(food.category) - \(food.macroUnit.label)")
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                HStack(spacing: 8) {
+                    Text("🥗")
+                    Text(food.name)
+                        .font(.headline)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+                Text(food.macroUnit.label)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
 
-            Text(food.caloriesPer100.cleanAmount)
-                .frame(width: 48, alignment: .trailing)
-            Text(food.proteinPer100.cleanAmount)
-                .frame(width: 42, alignment: .trailing)
-            Text(food.carbsPer100.cleanAmount)
-                .frame(width: 42, alignment: .trailing)
-            Text(food.fatPer100.cleanAmount)
-                .frame(width: 42, alignment: .trailing)
+            HStack(spacing: 12) {
+                macroValue("Cal", value: food.caloriesPer100, suffix: "kcal")
+                macroValue("P", value: food.proteinPer100, suffix: "g")
+                macroValue("C", value: food.carbsPer100, suffix: "g")
+                macroValue("F", value: food.fatPer100, suffix: "g")
+            }
         }
-        .font(.subheadline.monospacedDigit())
+        .padding(.vertical, 4)
+    }
+
+    private func macroValue(_ title: String, value: Double, suffix: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+            Text("\(value.cleanAmount) \(suffix)")
+                .font(.subheadline.monospacedDigit())
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
